@@ -543,7 +543,7 @@ function tasksCard(state) {
     && (taskFilter.showDone || !task.done)));
 
   return `
-    <section class="card col-7">
+    <section class="card col-7" data-sec="Tareas">
       <div class="card-head">
         <div><h2>Tareas</h2><p class="sub">${pendingCount === 1 ? '1 pendiente' : `${pendingCount} pendientes`} de ${state.tasks.length}</p></div>
       </div>
@@ -599,7 +599,7 @@ function habitsCard(state) {
   const doneToday = state.habits.filter((h) => h.log[today]).length;
 
   return `
-    <section class="card col-5">
+    <section class="card col-5" data-sec="Hábitos">
       <div class="card-head">
         <div><h2>Hábitos de estudio</h2><p class="sub">Hoy: ${doneToday} de ${state.habits.length}</p></div>
       </div>

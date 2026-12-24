@@ -121,7 +121,7 @@ function kpiRow(state, cycles) {
       <div class="grow"><p class="kpi-label">${label}</p><p class="kpi-value num">${value}</p><p class="kpi-sub">${sub}</p>${extra}</div>
     </div>`;
   return `
-    <section class="kpis col-12">
+    <section class="kpis col-12" data-sec="Resumen">
       ${kpi('trend', 'blue', 'PPA acumulado', last.ppa.toFixed(2), previous ? `${delta(last.ppa - previous.ppa)} desde ${esc(previous.cycle)}` : `hasta ${esc(last.cycle)}`)}
       ${kpi('award', 'violet', 'Promedio de mérito', merit ? merit.value.toFixed(2) : '—',
         merit ? `${state.record.ranking ? esc(state.record.ranking) : 'Últimos 3 ciclos'}${meritBefore ? `, ${delta(merit.value - meritBefore.value)}` : ''}` : 'Necesitas 3 ciclos')}
@@ -157,7 +157,7 @@ function historyReading(cycles) {
 function historyCard(state, cycles) {
   const merit = meritAverage(cycles);
   return `
-    <section class="card col-7">
+    <section class="card col-7" data-sec="Historial">
       <div class="card-head"><div><h2>Historial por ciclo</h2>
         <p class="sub">Pasa el mouse por un ciclo para ver sus números</p></div></div>
       ${lineChart({
@@ -316,7 +316,7 @@ function focusCard(state, cols = 'col-5') {
   const name = userName(state);
 
   return `
-    <section class="card ${cols}">
+    <section class="card ${cols}" data-sec="Este ciclo">
       <div class="card-head"><div><h2>Dónde enfocarte</h2>
         <p class="sub">Un punto más aquí mueve más tu PPP</p></div></div>
       ${rows.length ? `
@@ -346,7 +346,7 @@ function predictionCard(state, model) {
   // El deslizador arranca en la nota pareja que equivale a tu ritmo actual
   const start = clamp(Math.round((model.neededFor(model.pace) ?? model.pace) * 10) / 10, 0, 20);
   return `
-    <section class="card col-7">
+    <section class="card col-7" data-sec="Este ciclo">
       <div class="card-head"><div><h2>Ciclo en curso${base.label ? ` (${esc(base.label)})` : ''}</h2>
         <p class="sub">Mueve la barra para ver cómo cerrarías el ciclo</p></div></div>
       <label class="field">
@@ -381,7 +381,7 @@ function closedNotice(state, cycles, model) {
   const mine = model.pppAt(0);
   const differs = Math.abs(mine - last.ppp) >= 0.005;
   return `
-    <section class="card col-12 notice-card">
+    <section class="card col-12 notice-card" data-sec="Resumen">
       <span class="notice-ico">${icon('check')}</span>
       <div class="grow">
         <p><b>Tus cursos ya tienen todas sus notas.</b> Cuando quieras empezar el siguiente ciclo, ciérralo en Cursos: tus notas se guardan y tu récord se actualiza.</p>
@@ -531,7 +531,7 @@ function meritResultHTML(cycles, ppp, credits, current) {
 function meritPanel(state, cycles) {
   const merit = meritAverage(cycles);
   if (!merit) {
-    return `<section class="card col-5"><div class="card-head"><h2>Orden de mérito</h2></div>
+    return `<section class="card col-5" data-sec="Mérito"><div class="card-head"><h2>Orden de mérito</h2></div>
       <div class="empty"><strong>Faltan ciclos</strong>Necesitas al menos ${MERIT_CYCLES} ciclos en tu récord para calcularlo.</div></section>`;
   }
   const last = cycles[cycles.length - 1];
@@ -547,7 +547,7 @@ function meritPanel(state, cycles) {
   ];
   const total = sum(merit.cycles, (c) => c.ppp * c.credits);
   return `
-    <section class="card col-5" id="merit-card" data-next-credits="${credits}">
+    <section class="card col-5" id="merit-card" data-sec="Mérito" data-next-credits="${credits}">
       <div class="card-head">
         <div><h2>Orden de mérito</h2><p class="sub">Promedio de tus últimos ${MERIT_CYCLES} ciclos</p></div>
         ${state.record.ranking ? `<span class="tag tag-accent">${icon('award')}${esc(state.record.ranking)}</span>` : ''}

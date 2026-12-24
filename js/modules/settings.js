@@ -10,7 +10,7 @@ import { pageHead } from '../core/visual.js';
 
 function profileCard(state) {
   return `
-    <section class="card col-6">
+    <section class="card col-6" data-sec="Perfil">
       <div class="card-head"><div><h2>Perfil</h2><p class="sub">Cómo te saluda la app y qué aparece en tu tarjeta</p></div></div>
       <form class="stack-form" data-form="profile">
         ${field('Tu nombre', `<input class="input" name="userName" maxlength="40" value="${esc(state.settings.userName ?? '')}" placeholder="Ej. Alex">`)}
@@ -24,7 +24,7 @@ function profileCard(state) {
 function cycleCard(state) {
   const { settings } = state;
   return `
-    <section class="card col-6">
+    <section class="card col-6" data-sec="Perfil">
       <div class="card-head"><div><h2>Ciclo y carrera</h2><p class="sub">Sirve para fechas, semanas del calendario y tu avance</p></div></div>
       <form class="stack-form" data-form="cycle">
         ${field('Ciclo actual', `<input class="input" name="cycleName" maxlength="10" value="${esc(settings.cycleName ?? '')}" placeholder="Ej. 2027-1">`)}
@@ -42,7 +42,7 @@ function cycleCard(state) {
 function pomodoroCard(state) {
   const config = state.settings.pomodoro;
   return `
-    <section class="card col-6">
+    <section class="card col-6" data-sec="Preferencias">
       <div class="card-head"><div><h2>Pomodoro</h2><p class="sub">Duración de cada bloque de estudio</p></div></div>
       <form class="stack-form" data-form="pomodoro">
         <div class="form-grid">
@@ -58,7 +58,7 @@ function pomodoroCard(state) {
 function appearanceCard(state) {
   const theme = state.settings.theme === 'light' ? 'light' : 'dark';
   return `
-    <section class="card col-6">
+    <section class="card col-6" data-sec="Preferencias">
       <div class="card-head"><div><h2>Apariencia</h2><p class="sub">También puedes cambiarlo con el ícono junto al nombre de la app</p></div></div>
       <div class="theme-pick">
         <button class="theme-opt is-dark ${theme === 'dark' ? 'is-on' : ''}" data-action="set-theme" data-theme="dark" aria-pressed="${theme === 'dark'}">
@@ -77,7 +77,7 @@ function dataCard(state) {
     [state.notes.length, 'apuntes'], [state.tasks.length, 'tareas'], [state.focus.sessions.length, 'bloques de estudio'],
   ];
   return `
-    <section class="card col-12">
+    <section class="card col-12" data-sec="Datos">
       <div class="card-head"><div><h2>Tus datos</h2><p class="sub">Todo se guarda solo en este navegador. Exporta un respaldo antes de limpiar el navegador o cambiar de computadora.</p></div></div>
       ${isMobile() ? `<p class="last-export">${lastExport() ? `Último respaldo exportado: <b>${esc(formatDate(lastExport(), { year: true }))}</b>` : 'Aún no exportas un respaldo desde aquí.'}</p>` : ''}
       <div class="data-counts">${counts.map(([n, label]) => `<span><b class="num">${n}</b>${label}</span>`).join('')}</div>

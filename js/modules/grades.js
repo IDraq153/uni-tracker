@@ -144,7 +144,7 @@ function nextCycleCard(state) {
   const cycles = recordCycles(state);
   const goal = meritGoal(state);
   const head = '<div class="card-head"><h2>Tu próximo ciclo</h2></div>';
-  const card = (body) => `<section class="card calc">${head}${body}</section>`;
+  const card = (body) => `<section class="card calc" data-sec="Próximo ciclo">${head}${body}</section>`;
   if (cycles.length < MERIT_CYCLES - 1 || goal === null) {
     const missing = Math.max(1, MERIT_CYCLES - cycles.length);
     return card(`<p class="calc-note">Para saber qué necesitas te ${missing === 1 ? 'falta 1 ciclo' : `faltan ${missing} ciclos`} en tu récord.</p>
@@ -194,10 +194,10 @@ export function render(root) {
   root.innerHTML = `
     ${pageHead({ ico: 'award', title: 'Notas' })}
     <div class="notes-col">
-      ${open ? `<section class="card calc" id="calc"><div class="card-head"><h2>¿Cuánto necesito en el final?</h2></div>${calculator(state)}</section>` : nextCycleCard(state)}
+      ${open ? `<section class="card calc" id="calc" data-sec="Calculadora"><div class="card-head"><h2>¿Cuánto necesito en el final?</h2></div>${calculator(state)}</section>` : nextCycleCard(state)}
       ${courses.length
-        ? `<section class="card gr-list">${courses.map(gradeRow).join('')}</section>
-           <p class="muted small gr-note">La línea marca la nota mínima para aprobar.</p>`
+        ? `<section class="card gr-list" data-sec="Mis cursos">${courses.map(gradeRow).join('')}</section>
+           <p class="muted small gr-note" data-sec="Mis cursos">La línea marca la nota mínima para aprobar.</p>`
         : '<div class="empty"><strong>Sin cursos</strong><a class="btn" href="#/cursos">Ir a Cursos</a></div>'}
     </div>`;
 

@@ -196,7 +196,7 @@ function bringDataCard(state) {
     && !state.tasks.length && !state.notes.length && !state.archive.length;
   if (!isPublished() || !empty) return '';
   return `
-    <section class="card bring-card">
+    <section class="card bring-card" data-sec="Hoy">
       <h2>Trae tus datos</h2>
       <p class="soft small">Exporta un respaldo en tu PC (Ajustes) e impórtalo aquí.</p>
       <button class="btn btn-primary" data-action="import-backup">${icon('upload')}Importar respaldo</button>
@@ -228,7 +228,7 @@ function mobileAverages(state) {
   const merit = meritAverage(recordCycles(state));
   const cycle = cycleStats(state.courses);
   return `
-    <section class="card">
+    <section class="card" data-sec="Hoy">
       <div class="rings-row">
         <a href="#/notas">${ring({ value: cycle.average ?? undefined, color: 'var(--h-blue)', size: 116, stroke: 10, label: 'Este ciclo' })}</a>
         <a href="#/rendimiento">${ring({ value: merit?.value, color: 'var(--h-violet)', size: 116, stroke: 10, label: 'Mérito' })}</a>
@@ -279,11 +279,10 @@ export function render(root) {
       </header>
       <div class="dash-col">
         ${bringDataCard(state)}
-        <section class="card next-card" data-next aria-live="polite"></section>
+        <section class="card next-card" data-sec="Hoy" data-next aria-live="polite"></section>
         ${mobileAverages(state)}
-        ${upcomingCard(items, 5)}
-        ${pomodoroCard()}
-        ${habitsCard(state, today)}
+        <div class="dash-col" data-sec="Pendientes">${upcomingCard(items, 5)}</div>
+        <div class="dash-col" data-sec="Estudio">${pomodoroCard()}${habitsCard(state, today)}</div>
       </div>`;
   } else root.innerHTML = `
     <header class="page-head">

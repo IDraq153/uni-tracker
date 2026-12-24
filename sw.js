@@ -2,8 +2,8 @@
 // Modo sin conexión de la versión publicada. herramientas/publicar.mjs rellena VERSION y FILES.
 
 const PREFIX = 'uni-tracker-';
-const VERSION = 'c98bbe57f68b';
-const FILES = ["./","css/styles.css","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","icons/maskable-512.png","index.html","js/app.js","js/core/backup.js","js/core/calc.js","js/core/device.js","js/core/excel.js","js/core/next.js","js/core/offline.js","js/core/planData.js","js/core/pomodoro.js","js/core/store.js","js/core/ui.js","js/core/utils.js","js/core/visual.js","js/modules/calendar.js","js/modules/courses.js","js/modules/dashboard.js","js/modules/focus.js","js/modules/grades.js","js/modules/notes.js","js/modules/plan.js","js/modules/record.js","js/modules/schedule.js","js/modules/settings.js","manifest.webmanifest"];
+const VERSION = '75e4917db97d';
+const FILES = ["./","css/styles.css","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","icons/maskable-512.png","index.html","js/app.js","js/core/backup.js","js/core/calc.js","js/core/device.js","js/core/excel.js","js/core/next.js","js/core/offline.js","js/core/planData.js","js/core/pomodoro.js","js/core/sections.js","js/core/store.js","js/core/ui.js","js/core/utils.js","js/core/visual.js","js/modules/calendar.js","js/modules/courses.js","js/modules/dashboard.js","js/modules/focus.js","js/modules/grades.js","js/modules/notes.js","js/modules/plan.js","js/modules/record.js","js/modules/schedule.js","js/modules/settings.js","manifest.webmanifest"];
 const CACHE = PREFIX + VERSION;
 
 self.addEventListener('install', (event) => {

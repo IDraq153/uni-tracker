@@ -247,7 +247,7 @@ function renderList(root, state) {
   root.innerHTML = `
     ${pageHead({ ico: 'book', title: 'Cursos', sub: state.courses.length ? `${state.courses.length} cursos, ${formatGrade(cycle.creditsTotal)} créditos` : '', actions })}
 
-    ${state.courses.length && isMobile() ? `<div class="m-courses">${state.courses.map(courseRow).join('')}</div>` : state.courses.length ? `
+    ${state.courses.length && isMobile() ? `<div class="m-courses" data-sec="Este ciclo">${state.courses.map(courseRow).join('')}</div>` : state.courses.length ? `
       <div class="courses-layout">
         <section class="card cycle-hero">
           ${ring({ value: cycle.average ?? undefined, color: 'var(--accent)', size: 128, stroke: 10, label: 'Promedio del ciclo' })}
@@ -376,7 +376,7 @@ function openCloseCycle() {
 function archiveSection(state) {
   if (!state.archive.length) return '';
   return `
-    <section class="card" style="margin-top:22px">
+    <section class="card" data-sec="Anteriores" style="margin-top:22px">
       <div class="card-head"><div><h2>Ciclos anteriores</h2><p class="sub">Tus cursos cerrados, con su nota final</p></div></div>
       <div class="archive-list">
         ${state.archive.map((entry) => `
@@ -547,7 +547,7 @@ function renderDetail(root, course) {
     })}
 
     <div class="grid grid-12">
-      <section class="card col-8">
+      <section class="card col-8" data-sec="Resumen">
         <div class="props">
           ${prop('target', 'Estado', needPill(stats))}
           ${prop('list', 'Créditos', formatGrade(course.credits))}
@@ -571,19 +571,19 @@ function renderDetail(root, course) {
         ${gradeRuler({ value: stats.shown, minGrade: stats.minGrade, target, tone: stats.status.key })}
       </section>
 
-      <section class="card col-4 ring-card" style="--course:${color}">
+      <section class="card col-4 ring-card" data-sec="Resumen" style="--course:${color}">
         ${ring({ value: stats.shown ?? undefined, color, size: 168, stroke: 12,
           text: stats.shown === null ? '—' : stats.finished ? String(stats.final) : formatGrade(stats.shown, true),
           sub: stats.finished ? 'nota final' : 'promedio actual' })}
       </section>
 
-      ${weightsOk ? '' : `<section class="card col-12">
+      ${weightsOk ? '' : `<section class="card col-12" data-sec="Resumen">
         <div class="card-head"><h2>Pesos de las evaluaciones</h2></div>
         ${weightMeter(stats)}
         <p class="muted small" style="margin-top:10px">El simulador solo cuenta las evaluaciones registradas, así que conviene que sumen 100%.</p>
       </section>`}
 
-      <section class="card col-12">
+      <section class="card col-12" data-sec="Evaluaciones">
         <div class="card-head">
           <h2>Evaluaciones</h2>
           <button class="btn btn-primary btn-sm" data-action="new-eval">${icon('plus')}Agregar evaluación</button>
@@ -606,7 +606,7 @@ function renderDetail(root, course) {
 
       ${prepSection(course)}
 
-      ${stats.pendingWeight > 0 ? `<section class="card col-12" id="simulator">
+      ${stats.pendingWeight > 0 ? `<section class="card col-12" id="simulator" data-sec="Simulador">
         <div class="card-head">
           <div>
             <h2>¿Cuánto necesito?</h2>
@@ -1020,7 +1020,7 @@ function prepSection(course) {
   const name = String(getState().settings.userName ?? '').trim().split(/\s+/)[0];
 
   return `
-    <section class="card col-12">
+    <section class="card col-12" data-sec="Estudiar">
       <div class="card-head"><div>
         <h2>Cómo prepararte${name ? `, ${esc(name)}` : ''}</h2>
         <p class="sub">Temas que entran según el sílabo y un plan de estudio para cada evaluación pendiente</p>

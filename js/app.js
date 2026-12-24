@@ -17,6 +17,7 @@ import * as plan from './modules/plan.js';
 import * as performance from './modules/record.js';
 import * as settings from './modules/settings.js';
 import * as grades from './modules/grades.js';
+import { sectionize } from './core/sections.js';
 import { mobileQuery, isMobile, isPublished } from './core/device.js';
 import { recordCycles, meritAverage, userName } from './modules/record.js';
 import { esc, todayISO, addDays, isValidISODate } from './core/utils.js';
@@ -94,6 +95,8 @@ function render({ animate = false } = {}) {
         ${icon('alert')} Revisa la consola del navegador. Si el problema continúa, usa "Restablecer ejemplo" en la barra lateral.
       </div>`;
   }
+
+  if (isMobile()) sectionize(root, `${name}/${params.join('/')}`, mainEl);
 
   renderProfile();
   renderBadges();

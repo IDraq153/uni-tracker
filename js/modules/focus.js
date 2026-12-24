@@ -78,7 +78,7 @@ function todayStrip(state) {
 function logCard(state) {
   const recent = [...state.focus.sessions].sort((a, b) => (b.at ?? 0) - (a.at ?? 0)).slice(0, 8);
   return `
-    <section class="card col-12">
+    <section class="card col-12" data-sec="Registro">
       <div class="card-head"><div><h2>Registro</h2><p class="sub">Tus últimos bloques de estudio</p></div></div>
       <form class="inline-form" data-form="focus-log">
         ${field('Curso', `<select class="select" name="course"><option value="">General</option>${state.courses.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>`, { wide: true })}
@@ -106,11 +106,11 @@ export function render(root) {
     ${pageHead({ ico: 'timer', title: 'Enfoque', sub: 'Estudia por bloques y mira a qué curso le dedicas tu tiempo',
       actions: `<button class="btn" data-action="pomo-settings">${icon('sliders')}Configurar</button>` })}
     <div class="grid grid-12">
-      <section class="card col-7 focus-card">
+      <section class="card col-7 focus-card" data-sec="Reloj">
         ${pomodoroMarkup({ big: true })}
         ${todayStrip(state)}
       </section>
-      <div class="dash-col col-5">${statsCards(state)}</div>
+      <div class="dash-col col-5" data-sec="Gráficos">${statsCards(state)}</div>
       ${logCard(state)}
     </div>`;
 
